@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferretería Rosita - Contactos</title>
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-gray-100">
+    
+
+
+    <nav class="bg-orange-600 text-white p-4 sticky top-0 z-40 shadow-lg border-b-4 border-orange-700">
+        <div class="container mx-auto flex justify-between items-center px-4">
+
+
+            <a href="index.html" class="flex items-center gap-3 hover:opacity-90 transition-opacity">
+                <img src="img/logo.png" alt="Logo Rosita" class="w-16 md:w-24 h-auto drop-shadow-md">
+                <h1 class="text-xl md:text-3xl font-black italic tracking-tighter uppercase hidden sm:block">Ferretería ROSITA</h1>
+            </a>
+
+
+
+            <div class="flex items-center gap-4 md:gap-8">
+                <ul class="hidden lg:flex space-x-6 font-bold uppercase text-sm">
+                    <li><a href="index.html" class="hover:text-orange-200 transition-colors">Inicio</a></li>
+                    <li><a href="nosotros.html" class="hover:text-orange-200 transition-colors">Nosotros</a></li>
+                    <li><a href="productos.html" class="hover:text-orange-200 transition-colors">Productos</a></li>
+                    <li><a href="contactos.html" class="border-b-2 border-white pb-1">Contactos</a></li>
+                </ul>
+
+
+
+                <button onclick="toggleCarrito()" class="relative p-2 bg-orange-700 rounded-full hover:bg-orange-800 transition-all shadow-inner group">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 md:h-8 md:w-8 group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-orange-600 hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out border-l-4 border-orange-500">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-2xl font-black text-gray-800 uppercase italic">Tu Carrito</h2>
+                <button onclick="toggleCarrito()" class="text-gray-500 hover:text-orange-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto pr-2"></div>
+            <div class="mt-6 border-t pt-6">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-lg font-bold text-gray-600 uppercase">Total:</span>
+                    <span id="cart-total" class="text-3xl font-black text-orange-600">Bs. 0.00</span>
+
+                </div>
+                <button onclick="alert('¡Gracias por tu pedido! En breve nos comunicaremos.')" class="w-full bg-orange-600 text-white font-black py-4 rounded-lg shadow-lg hover:bg-orange-700 transition-colors uppercase tracking-widest text-sm mb-3">Finalizar Compra</button>
+                <button onclick="vaciarCarrito()" class="w-full bg-gray-200 text-gray-600 font-bold py-2 rounded shadow-sm hover:bg-gray-300 transition-colors uppercase text-xs">Vaciar Carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/carrito.js"></script>
+
+    <header class="bg-orange-500 text-white py-12 text-center text-4xl font-black uppercase shadow-inner">
+        PÁGINA DE CONTACTO
+    </header>
+
+    <main class="container mx-auto my-12 grid grid-cols-1 md:grid-cols-2 gap-12">
+        
+
+
+        <section class="bg-white p-8 shadow-md border-2 border-gray-300 rounded">
+            <h2 class="text-3xl font-bold mb-6 text-orange-600 uppercase">Escríbenos</h2>
+            <form action="#" class="space-y-4">
+                <div>
+                    <label class="block font-bold mb-1">Nombre Completo:</label>
+                    <input type="text" class="formulario-input" placeholder="Tu nombre aquí...">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Tu Correo:</label>
+                    <input type="email" class="formulario-input" placeholder="ejemplo@correo.com">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Asunto:</label>
+                    <select class="formulario-input">
+                        <option>Consulta de precios</option>
+                        <option>Pedido mayorista</option>
+                        <option>Quejas o Sugerencias</option>
+                        <option>Otros</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Mensaje:</label>
+                    <textarea class="formulario-input" rows="5" placeholder="Escribe lo que necesites preguntar..."></textarea>
+                </div>
+                <button type="submit" class="btn-naranja w-full">ENVIAR FORMULARIO</button>
+            </form>
+        </section>
+
+
+
+        <section class="bg-gray-800 text-white p-8 rounded shadow-md border-t-8 border-orange-500">
+            <h2 class="text-3xl font-bold mb-6 uppercase">Nuestros Datos</h2>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-bold text-orange-400 text-xl">Ubicación:</h3>
+                    <p>Oblitas entre pagador y potosi #123</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-orange-400 text-xl">Teléfonos:</h3>
+                    <p>Fijo: 52-73321</p>
+                    <p>WhatsApp: +591 74158437</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-orange-400 text-xl">Horario:</h3>
+                    <p>Lunes a Sábado: 08:30 AM - 07:00 PM</p>
+                    <p>Domingo: Cerrado</p>
+                </div>
+            </div>
+
+
+
+            <div class="mt-10 w-full h-64 rounded-lg overflow-hidden border-2 border-orange-500 shadow-2xl">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1451.7945602288169!2d-67.10733555702386!3d-17.95908899138425!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93e2b0a679d6e793%3A0x4ea39a9506e08039!2zSW5zdGl0dXRvIFTDqWNuaWNvIEplc8O6cyBNYXLDrWE!5e0!3m2!1ses!2sbo!4v1775481877812!5m2!1ses!2sbo" 
+                    class="w-full h-full border-0" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+
+
+    <footer class="bg-black text-white p-8 text-center">
+        <p>&copy; 2026 Ferretería Rosita - Te esperamos pronto.</p>
+    </footer>
+
+</body>
+</html>
